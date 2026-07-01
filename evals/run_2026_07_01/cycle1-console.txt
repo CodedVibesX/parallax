@@ -1,0 +1,36 @@
+CONFIG: ANTHROPIC_API_KEY is not set. The Claude vendor pass will be skipped. Set it with: setx ANTHROPIC_API_KEY "sk-ant-..." (new shell) or $env:ANTHROPIC_API_KEY="sk-ant-..." (this shell).
+CONFIG: DISCORD_WEBHOOK_URL is not set. Alerts fall back to data/alerts.log. Create a webhook in your private Discord channel (Server Settings > Integrations > Webhooks) and set $env:DISCORD_WEBHOOK_URL.
+pulling live data (flow window 45s) for BTC, ETH, SOL...
+
+=== BTC @ 60974 ===
+running both vendor passes concurrently (blind)...
+  claude: FAILED: ANTHROPIC_API_KEY not set; Claude pass skipped
+  grok:   no_trade conv 0.58 (32s)
+  SYNTHESIS: NO_TRADE | confidence 0.52 | vendors single_vendor
+    - [grok] 24h +4.00% gain with last 6 hourly closes ending 60801 (from 60112) and multiple news items on Bitcoin breaking above $60,000 after Fed Chair comments on lower inflation risks.
+    - [grok] Live taker imbalance -0.245 (notional weighted, 598 trades in 45s sample) shows net aggressive selling that conflicts with the recent price rise and 0.0000125/hr funding (+11.0% annualized).
+    - [grok] Mid price 60974 sits below the 25h high of 61357 (range 57768 to 61357) with no whale trades above $1,000,000 threshold and news items citing 'bull trap or $65K next' plus 'leverage data signals caution'.
+  ALERT: held (agreed no trade: logged, not alerted)
+  logged 22040639 to C:\Users\lawre\Documents\Claude\Projects\Claude 9-5\parallax\data\signals.jsonl
+
+=== ETH @ 1636.7 ===
+running both vendor passes concurrently (blind)...
+  claude: FAILED: ANTHROPIC_API_KEY not set; Claude pass skipped
+  grok:   long conv 0.57 (29s)
+  SYNTHESIS: LONG | confidence 0.52 | vendors single_vendor
+    - [grok] 24h price +4.24% to mid 1636.7 with last 6 hourly closes ending 1631.5 after rise from 1616.8
+    - [grok] live taker imbalance +0.159 notional weighted over 121 trades in 45s window
+    - [grok] four Ethereum-specific positive items in last 8.3h: institutional launch draws support (1.2h ago), Foundation policy guide for institutions (4.5h ago), nonprofit to lead institutional adoption (5.8h ago), EthLabs launch (8.3h ago)
+  ALERT: held (confidence 0.52 below floor 0.55)
+  logged 7d895d12 to C:\Users\lawre\Documents\Claude\Projects\Claude 9-5\parallax\data\signals.jsonl
+
+=== SOL @ 78.737 ===
+running both vendor passes concurrently (blind)...
+  claude: FAILED: ANTHROPIC_API_KEY not set; Claude pass skipped
+  grok:   no_trade conv 0.58 (36s)
+  SYNTHESIS: NO_TRADE | confidence 0.52 | vendors single_vendor
+    - [grok] 24h +7.10% price gain but live taker imbalance -0.097 over 212 trades in 45s WS sample
+    - [grok] funding 0.0000125/hr (+11.0% annualized) with open interest $434,626,818
+    - [grok] data health note states liquidation labels unavailable on public trades feed; whale trades none above $1M threshold
+  ALERT: held (agreed no trade: logged, not alerted)
+  logged dbb9cd0e to C:\Users\lawre\Documents\Claude\Projects\Claude 9-5\parallax\data\signals.jsonl

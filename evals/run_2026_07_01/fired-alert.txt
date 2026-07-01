@@ -1,0 +1,7 @@
+2026-07-01T22:27:00.411Z | **ETH LONG | confidence 0.52 | vendors single vendor**
+1. [grok] 24h price +4.24% to mid 1636.7 with last 6 hourly closes ending 1631.5 after rise from 1616.8
+2. [grok] live taker imbalance +0.159 notional weighted over 121 trades in 45s window
+3. [grok] four Ethereum-specific positive items in last 8.3h: institutional launch draws support (1.2h ago), Foundation policy guide for institutions (4.5h ago), nonprofit to lead institutional adoption (5.8h ago), EthLabs launch (8.3h ago)
+
+What would change this call: [grok] mid price trading below 1615.9
+---

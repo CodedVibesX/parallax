@@ -1,0 +1,36 @@
+CONFIG: ANTHROPIC_API_KEY is not set. The Claude vendor pass will be skipped. Set it with: setx ANTHROPIC_API_KEY "sk-ant-..." (new shell) or $env:ANTHROPIC_API_KEY="sk-ant-..." (this shell).
+CONFIG: DISCORD_WEBHOOK_URL is not set. Alerts fall back to data/alerts.log. Create a webhook in your private Discord channel (Server Settings > Integrations > Webhooks) and set $env:DISCORD_WEBHOOK_URL.
+pulling live data (flow window 45s) for BTC, ETH, SOL...
+
+=== BTC @ 60733 ===
+running both vendor passes concurrently (blind)...
+  claude: FAILED: ANTHROPIC_API_KEY not set; Claude pass skipped
+  grok:   no_trade conv 0.68 (21s)
+  SYNTHESIS: NO_TRADE | confidence 0.53 | vendors single_vendor
+    - [grok] Live taker imbalance of -0.549 on the 45s window of 740 trades shows dominant aggressive selling right after the move to 60801.
+    - [grok] Price is 1h -0.11% at mid 60733 after the last hourly close of 60801, with no follow-through.
+    - [grok] News includes both breakout headlines and the specific item 'Bitcoin bounces off 21-month low, but leverage data signals caution'.
+  ALERT: held (agreed no trade: logged, not alerted)
+  logged 41fcb7ff to C:\Users\lawre\Documents\Claude\Projects\Claude 9-5\parallax\data\signals.jsonl
+
+=== ETH @ 1630.4 ===
+running both vendor passes concurrently (blind)...
+  claude: FAILED: ANTHROPIC_API_KEY not set; Claude pass skipped
+  grok:   no_trade conv 0.68 (41s)
+  SYNTHESIS: NO_TRADE | confidence 0.53 | vendors single_vendor
+    - [grok] 24h price +3.83% to mid 1630.4 with last hourly close jumping from 1616.8 to 1631.5, but live taker imbalance -0.502 over the 45s WS sample of 107 trades
+    - [grok] Price at 1630.4 near the top of the stated 25h range (1552 to 1645) and 1h change -0.07%
+    - [grok] Four positive institutional Ethereum news items in last 8.3h including 'Ethereum Institutional launch draws support' (1.2h ago) and 'Ethereum Foundation lays out use cases for governments, institutions' (4.6h ago), yet whale trades above $1M threshold: none and funding only +6.2% annualized
+  ALERT: held (agreed no trade: logged, not alerted)
+  logged b8308944 to C:\Users\lawre\Documents\Claude\Projects\Claude 9-5\parallax\data\signals.jsonl
+
+=== SOL @ 78.399 ===
+running both vendor passes concurrently (blind)...
+  claude: FAILED: ANTHROPIC_API_KEY not set; Claude pass skipped
+  grok:   no_trade conv 0.65 (35s)
+  SYNTHESIS: NO_TRADE | confidence 0.53 | vendors single_vendor
+    - [grok] Live taker imbalance of -0.295 over the 45s WS sample (109 trades) conflicts with the 24h price gain of +6.64%
+    - [grok] Price at 78.399 sits 0.66% below the 25h high of 78.921 after hourly closes recovered from 76.934 to 78.429
+    - [grok] Funding rate +0.0000125/hr (+11.0% annualized) with open interest $432M and zero whale trades above $1M threshold
+  ALERT: held (agreed no trade: logged, not alerted)
+  logged e141fdbf to C:\Users\lawre\Documents\Claude\Projects\Claude 9-5\parallax\data\signals.jsonl

@@ -89,8 +89,23 @@ async function main(): Promise<void> {
     }
   } else if (cmd === "scorecard") {
     await runScorecard();
+  } else if (cmd === "deliver") {
+    // re deliver a logged signal through the real alert path (e.g. after the
+    // webhook is configured, or to demonstrate delivery). Floor/cooldown are
+    // deliberately bypassed: this is an explicit human request.
+    const cfg = loadConfig();
+    const id = rest.find((a) => !a.startsWith("--")) ?? "latest";
+    const rows = readRows(cfg.log.dir);
+    const row = id === "latest" ? rows[rows.length - 1] : rows.find((r) => r.signal.id.startsWith(id));
+    if (!row) {
+      say(`no logged signal matching "${id}"`);
+      process.exitCode = 1;
+      return;
+    }
+    const result = await deliverAlert(row.signal, cfg);
+    say(`redelivered ${row.signal.id.slice(0, 8)} (${row.signal.asset} ${row.signal.direction}, conf ${row.signal.confidence.toFixed(2)}): ${result.delivered ? `via ${result.channel}` : `FAILED (${result.reason})`}`);
   } else {
-    say("usage: node src/cli.ts <once|loop|scorecard> [--flow-ms 45000]");
+    say("usage: node src/cli.ts <once|loop|scorecard|deliver [signalId|latest]> [--flow-ms 45000]");
     process.exitCode = 1;
   }
 }
