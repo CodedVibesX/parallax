@@ -1,4 +1,4 @@
-// config.ts - layered config: defaults <- config.json (gitignored) <- env vars.
+﻿// config.ts - layered config: defaults <- config.json (gitignored) <- env vars.
 // No secrets ever live in the repo. Missing key = the engine tells you exactly what to set.
 
 import { readFileSync, existsSync } from "node:fs";
@@ -22,7 +22,7 @@ export interface ParallaxConfig {
 const DEFAULTS = {
   assets: ["BTC", "ETH", "SOL"],
   claude: { model: "claude-opus-4-8", maxTokens: 1500, apiKeyEnv: "ANTHROPIC_API_KEY" },
-  grok: { bridge: "../tools/grok.mjs", timeoutMs: 480000, enabled: true },
+  grok: { bridge: "tools/grok.mjs", timeoutMs: 480000, enabled: true },
   news: {
     feeds: [
       "https://www.coindesk.com/arc/outboundfeeds/rss/",
@@ -100,3 +100,4 @@ export function configGaps(cfg: ParallaxConfig): string[] {
   }
   return gaps;
 }
+

@@ -1,4 +1,4 @@
-{
+﻿{
   "$comment": "Copy to config.json (gitignored) and fill in. Env vars override: ANTHROPIC_API_KEY, DISCORD_WEBHOOK_URL.",
   "assets": ["BTC", "ETH", "SOL"],
   "claude": {
@@ -7,7 +7,7 @@
     "apiKeyEnv": "ANTHROPIC_API_KEY"
   },
   "grok": {
-    "bridge": "../tools/grok.mjs",
+    "bridge": "tools/grok.mjs",
     "timeoutMs": 480000,
     "enabled": true
   },
@@ -38,3 +38,4 @@
     "dir": "data"
   }
 }
+
