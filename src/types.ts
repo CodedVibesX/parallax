@@ -105,6 +105,7 @@ export interface SynthesizedSignal {
 export interface SignalLogRow {
   signal: SynthesizedSignal;
   snapshot: MarketSnapshot; // full inputs snapshot for auditability
+  confidenceParts: Array<{ rule: string; delta: number }>; // the audited math
   alert: {
     delivered: boolean;
     channel: "discord" | "file" | "none";
@@ -131,10 +132,14 @@ export interface Scorecard {
   generatedAt: string;
   totalSignals: number;
   directional: number;
+  noTrade: number;
+  abstained: number;
   resolved: number;
   pending: number;
   hitRate: number | null;
   avgReturnPct: number | null;
+  /** Control: "always long" over the exact same windows. Edge must beat this. */
+  controlAlwaysLong: { hitRate: number | null; avgReturnPct: number | null };
   byConfidenceBand: Array<{ band: string; n: number; hitRate: number | null; avgReturnPct: number | null }>;
   byAgreement: Array<{ agreement: Agreement; n: number; hitRate: number | null; avgReturnPct: number | null }>;
   byHorizon: Array<{ horizonHours: number; n: number; hitRate: number | null; avgReturnPct: number | null }>;
