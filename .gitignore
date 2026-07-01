@@ -2,8 +2,9 @@
 .env
 config.json
 
-# runtime data (signal log lives here; evals/ carries the committed proof runs)
-data/
+# runtime data at repo root only (signal log lives here; evals/ carries the
+# committed proof runs). Root anchored so src/data/ stays tracked.
+/data/
 
 # node
 node_modules/
