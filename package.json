@@ -11,7 +11,7 @@
     "once": "node src/cli.ts once",
     "loop": "node src/cli.ts loop",
     "scorecard": "node src/cli.ts scorecard",
-    "test": "node --test test/"
+    "test": "node --test \"test/*.test.ts\""
   },
   "license": "MIT"
 }

@@ -1,6 +1,6 @@
 ﻿# HANDOFF - parallax (working title, needs your approval)
 
-Written by Code-Light (Fable 5 builder session), 2026-07-01. Status at handoff: engine complete, 37 tests green, two real cycles run against live markets, ledger seeded, local repo with staged commits. Not published anywhere (house rule: you gate every publish).
+Written by Code-Light (Fable 5 builder session), 2026-07-01. Status at handoff: engine complete, 36 tests green, two real cycles run against live markets, ledger seeded, local repo with staged commits. Not published anywhere (house rule: you gate every publish).
 
 ## What works, end to end (all verified live)
 - **Data layer**: Hyperliquid REST (ctx, candles) + public WebSocket flow sampling (598 BTC trades in one 45s window) + 3 RSS news feeds, fused into one MarketSnapshot per asset with per stream health notes. All real, zero mocks.
@@ -26,7 +26,7 @@ Written by Code-Light (Fable 5 builder session), 2026-07-01. Status at handoff: 
 ## Exact commands
 ```
 cd "C:\Users\lawre\Documents\Claude\Projects\Code-Light\parallax"
-npm test              runs the 37 test suite, no network, no spend
+npm test              runs the 36 test suite, no network, no spend
 npm run once          one full cycle: live data, both vendors, synthesis, alert, ledger
 npm run loop          the same cycle every 60 minutes (config.loop.intervalMinutes)
 npm run scorecard     replay the ledger against what price actually did
@@ -35,4 +35,5 @@ Local config: copy `config.example.json` to `config.json` (gitignored). The eval
 
 ## House rules honored
 No order code anywhere. No X automation. No secrets in the repo. No fabricated stats. Root folder untouched by git. Other reps untouched.
+
 

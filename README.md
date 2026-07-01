@@ -26,7 +26,7 @@ npm test
 npm run once
 ```
 
-`npm test` runs 37 tests over the deterministic core with no network and no model spend. `npm run once` runs one full live cycle: snapshot, both vendor passes, synthesis, alert decision, ledger append. Optional setup the engine will walk you through: `ANTHROPIC_API_KEY` for the Claude pass (otherwise it runs single vendor and says so), `DISCORD_WEBHOOK_URL` for Discord delivery (otherwise alerts land in `data/alerts.log`). Grok runs through a local bridge with no metered billing. `npm run loop` repeats the cycle hourly. `npm run scorecard` replays the ledger.
+`npm test` runs 36 tests over the deterministic core with no network and no model spend. `npm run once` runs one full live cycle: snapshot, both vendor passes, synthesis, alert decision, ledger append. Optional setup the engine will walk you through: `ANTHROPIC_API_KEY` for the Claude pass (otherwise it runs single vendor and says so), `DISCORD_WEBHOOK_URL` for Discord delivery (otherwise alerts land in `data/alerts.log`). Grok runs through a local bridge with no metered billing. `npm run loop` repeats the cycle hourly. `npm run scorecard` replays the ledger.
 
 ## The scorecard is the product
 
@@ -61,7 +61,8 @@ src/vendors/    prompt.ts (the one shared brief), claude.ts, grok.ts, parse.ts
 src/engine/     synthesis.ts, confidence.ts, scorecard.ts
 src/alerts/     discord.ts (floor, cooldowns, flips always fire)
 src/log/        store.ts (append only JSONL ledger)
-test/           37 tests, no network
+test/           36 tests, no network
 research/       competitive brief + Hyperliquid API notes
 evals/          committed real runs with full inputs
 ```
+
