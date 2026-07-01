@@ -10,8 +10,7 @@ Written by Code-Light (Fable 5 builder session), 2026-07-01. Status at handoff: 
 - **Ledger + scorecard**: append only JSONL with full input snapshots; scorecard replays outcomes against real candles with an always long control, per band/agreement/horizon splits, losses kept.
 
 ## What is unfinished / waiting on you
-1. **ANTHROPIC_API_KEY** is not set in the environment, so the two live cycles ran single vendor (Grok real, Claude reporting exactly why it was skipped). Set the key and run `npm run once` for the first full dual vendor artifact:
-   `setx ANTHROPIC_API_KEY "sk-ant-..."` then open a new shell.
+1. **ANTHROPIC_API_KEY is set and verified**: the first full dual vendor cycle ran July 1 evening (evals/run_2026_07_01_dual). Both vendors returned real reads on all three assets and agreed: no trade at confidence 0.57.
 2. **DISCORD_WEBHOOK_URL** not set; alerts currently land in data/alerts.log (real delivery, file channel). Create a webhook in your private channel and set the env var for Discord delivery.
 3. **Name approval**: "parallax" is the working title (two vantage points reveal depth one eye cannot). Approve or rename before any publish.
 4. **Publish decision**: local repo only, no remote. Your call, your push.
@@ -35,5 +34,6 @@ Local config: copy `config.example.json` to `config.json` (gitignored). The eval
 
 ## House rules honored
 No order code anywhere. No X automation. No secrets in the repo. No fabricated stats. Root folder untouched by git. Other reps untouched.
+
 
 

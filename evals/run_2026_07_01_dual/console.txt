@@ -1,0 +1,35 @@
+﻿CONFIG: DISCORD_WEBHOOK_URL is not set. Alerts fall back to data/alerts.log. Create a webhook in your private Discord channel (Server Settings > Integrations > Webhooks) and set $env:DISCORD_WEBHOOK_URL.
+pulling live data (flow window 45s) for BTC, ETH, SOL...
+
+=== BTC @ 60222 ===
+running both vendor passes concurrently (blind)...
+  claude: no_trade conv 0.55 (9s)
+  grok:   no_trade conv 0.68 (15s)
+  SYNTHESIS: NO_TRADE | confidence 0.57 | vendors agree
+    - [claude] Conflicting signals: 24h is +2.79% and price broke above $60K per CoinDesk (9h ago), but the last 1h is -0.40% and the last two hourly closes rolled over from 60801 -> 60464.
+    - [grok] price at mid 60222 is +2.79% 24h but -0.40% 1h with hourly closes showing 60801 to 60464 pullback
+    - [claude] Live taker imbalance is -0.294 (net aggressive selling) despite positive funding of +11.0% annualized, showing longs paying to hold while flow leans sell â€” a mixed/unconfirmed setup.
+  ALERT: held (agreed no trade: logged, not alerted)
+  logged 7c158593 to C:\Users\lawre\Documents\Claude\Projects\Code-Light\parallax\data\signals.jsonl
+
+=== ETH @ 1613.3 ===
+running both vendor passes concurrently (blind)...
+  claude: no_trade conv 0.55 (8s)
+  grok:   no_trade conv 0.62 (40s)
+  SYNTHESIS: NO_TRADE | confidence 0.57 | vendors agree
+    - [claude] Price action is directionless: mid 1613.3 sits mid-range within the 25h band of 1552 to 1645, and last 6 hourly closes oscillate (1622.1->1615.9->1617.4->1616.8->1631.5->1620.8) with no clear trend.
+    - [grok] 24h +2.80% gain and multiple positive ETH institutional news items (CoinDesk 2.3h ago, 5.7h ago, 9.4h ago; Cointelegraph 6.9h ago) conflict with 1h -0.46% and last 6 hourly closes ending at 1620.8 after 1631.5 high
+    - [claude] Flow signals conflict: funding is mildly positive at +5.2% annualized (longs paying, slight bullish lean) while live taker imbalance is -0.147 (net aggressive selling), so momentum and positioning disagree.
+  ALERT: held (agreed no trade: logged, not alerted)
+  logged 5cb55834 to C:\Users\lawre\Documents\Claude\Projects\Code-Light\parallax\data\signals.jsonl
+
+=== SOL @ 77.741 ===
+running both vendor passes concurrently (blind)...
+  claude: no_trade conv 0.55 (7s)
+  grok:   no_trade conv 0.67 (35s)
+  SYNTHESIS: NO_TRADE | confidence 0.57 | vendors agree
+    - [claude] Price is stalling near the top of its 25h range (mid 77.741 vs range high 78.921), with 1h at -0.16% showing lost momentum after the +5.67% 24h move
+    - [grok] live taker imbalance +0.725 is from a 45s WS sample of 102 trades only
+    - [claude] Last 6 hourly closes are choppy and net flat (77.737 -> 77.867), with a failed push to 78.429 then rejection to 77.867, signaling indecision rather than trend
+  ALERT: held (agreed no trade: logged, not alerted)
+  logged f66069fc to C:\Users\lawre\Documents\Claude\Projects\Code-Light\parallax\data\signals.jsonl
