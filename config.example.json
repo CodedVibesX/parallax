@@ -1,0 +1,40 @@
+{
+  "$comment": "Copy to config.json (gitignored) and fill in. Env vars override: ANTHROPIC_API_KEY, DISCORD_WEBHOOK_URL.",
+  "assets": ["BTC", "ETH", "SOL"],
+  "claude": {
+    "model": "claude-opus-4-8",
+    "maxTokens": 1500,
+    "apiKeyEnv": "ANTHROPIC_API_KEY"
+  },
+  "grok": {
+    "bridge": "../tools/grok.mjs",
+    "timeoutMs": 480000,
+    "enabled": true
+  },
+  "news": {
+    "feeds": [
+      "https://www.coindesk.com/arc/outboundfeeds/rss/",
+      "https://cointelegraph.com/rss",
+      "https://feeds.a.dj.com/rss/RSSMarketsMain.xml"
+    ],
+    "maxItemsPerFeed": 12,
+    "maxAgeHours": 24
+  },
+  "flow": {
+    "whaleNotionalMinUsd": 1000000,
+    "tradeLookbackMinutes": 60,
+    "fundingExtremeHourlyRate": 0.0004
+  },
+  "alerts": {
+    "webhookEnv": "DISCORD_WEBHOOK_URL",
+    "confidenceFloor": 0.55,
+    "cooldownMinutes": 120,
+    "alwaysLogToFile": true
+  },
+  "loop": {
+    "intervalMinutes": 60
+  },
+  "log": {
+    "dir": "data"
+  }
+}

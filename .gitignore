@@ -1,0 +1,17 @@
+# secrets and local config
+.env
+config.json
+
+# runtime data (signal log lives here; evals/ carries the committed proof runs)
+data/
+
+# node
+node_modules/
+npm-debug.log*
+
+# os
+Thumbs.db
+.DS_Store
+
+# misc
+*.log

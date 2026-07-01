@@ -1,0 +1,17 @@
+{
+  "name": "parallax",
+  "version": "0.1.0",
+  "description": "Cross vendor market signal engine: Claude and Grok read Hyperliquid on chain flow, news, and price independently, then one synthesized call with calibrated confidence. Signal research, not financial advice. No trade execution.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "once": "node src/cli.ts once",
+    "loop": "node src/cli.ts loop",
+    "scorecard": "node src/cli.ts scorecard",
+    "test": "node --test test/"
+  },
+  "license": "MIT"
+}
