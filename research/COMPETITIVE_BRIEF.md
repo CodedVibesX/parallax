@@ -1,0 +1,49 @@
+# Competitive Brief
+
+Date: 2026-07-01. Method: six parallel researchers made live fetches of the GitHub API, raw source files, official Hyperliquid docs, and product pages. Only claims backed by an actually loaded URL are stated as fact; anything that could not be loaded is marked unverified. Note: repo names and URLs are quoted literally as published.
+
+## What exists
+
+| Project | What it does | Stack | Stars | Verified? |
+|---|---|---|---|---|
+| Nunchi-trade/agent-cli | LLM execution bot on Hyperliquid; forced two tool decision schema; REFLECT/judge self tuning | Python, MIT | 521 | Yes, source read; pushed 2026-07-01 (https://github.com/Nunchi-trade/agent-cli) |
+| HammerGPT/Hyper-Alpha-Arena | AI trading platform; IC/ICIR factor scoring; news pipeline; Discord/Telegram bots; executes trades | Python + TS, Apache 2.0 | 1,082 | Yes; "86 factors" claim unverified (21 counted in code) (https://github.com/HammerGPT/Hyper-Alpha-Arena) |
+| alsk1992/CloddsBot | Multi market autonomous agent built in 12 days; risk engine concepts | TypeScript, MIT | 450 | Yes, exists; "118+ strategies" is marketing, only 2 strategy dirs found (https://github.com/alsk1992/CloddsBot) |
+| enarjord/passivbot | Grid/market making bot; serious backtester; public reference vault on Hyperliquid | Python + Rust | 2,003 | Yes (https://github.com/enarjord/passivbot) |
+| TauricResearch/TradingAgents | Multi agent LLM trading firm sim; ONE provider per run; simulated only | Python | 90,212 | Yes (https://github.com/TauricResearch/TradingAgents) |
+| virattt/ai-hedge-fund | 19 investor persona agents; stocks only; no real trades | Python | 60,721 | Yes (https://github.com/virattt/ai-hedge-fund) |
+| Gajesh2007/ai-trading-agent | Autonomous Hyperliquid executor; vendors raced as separate accounts, never reconciled | Python | 522 | Yes (https://github.com/Gajesh2007/ai-trading-agent) |
+| moss-site/moss-trade-bot-skills | LLM strategy factory with weekly evolution loop; paper only, single vendor | Python | 311 | Yes (https://github.com/moss-site/moss-trade-bot-skills) |
+| nof1 Alpha Arena | Six LLMs raced $10k each live on Hyperliquid; fully public dashboard, losses shown | Hosted product | n/a | Yes via https://nof1.ai/ plus press; competition, not synthesis |
+| CoinGlass / HyperTracker / Kiyotaka | Whale boards, liquidation maps, webhook alerts ($29 to $1,999/mo) | Hosted products | n/a | Yes, pages fetched (coinglass.com/hyperliquid, hypertracker.io, kiyotaka.ai) |
+| Hyperdash | Best cohort analytics (profitable cohort vs crowd); NO public API | Hosted product | n/a | Partial: direct fetch got 403; features via bankless.com writeup |
+| roman-rr/trading-skills | "3 AI experts agree" signals; closed hosted backend | Skill wrapper | 86 | Exists; independence and stats UNVERIFIABLE from repo |
+| SuperiorTrade | Rumored $5M whale board | unknown | n/a | UNVERIFIED: three searches found nothing; nearest match is HyperTracker's Leviathan tier |
+
+## Worth copying
+
+1. **Forced two tool decision schema with post LLM clamps** (Nunchi agent-cli, strategies/claude_agent.py). Every tick the model MUST call either a decision tool or a hold tool with mandatory reasoning, so "no trade" is logged evidence, not silence; code then revalidates and clamps every number the model returns, and any API exception fails to hold. Tools are authored once in Anthropic format and converted per provider at runtime, which is exactly the plumbing our Claude plus Grok dual read needs. Source: https://raw.githubusercontent.com/Nunchi-trade/agent-cli/main/strategies/claude_agent.py
+2. **IC/ICIR factor effectiveness scoring plus percentile calibrated triggers** (Hyper Alpha Arena, Apache 2.0 so legally reusable). Real code computes sliding window IC and ICIR per factor, and flow triggers (OI surges, funding extremes, taker buy ratio) use P5 to P95 percentile thresholds instead of magic numbers. This is the math core of an honest scorecard. Source: https://raw.githubusercontent.com/HammerGPT/Hyper-Alpha-Arena/main/backend/services/factor_effectiveness_service.py
+3. **Production grade liquidation ingestion and Discord delivery** (QuickNode reference repo): server side liquidation filter, dedup of the two fills per liquidation, exponential backoff, keepalive pings, 90s stall watchdog, straight into a Discord webhook. A reference to borrow line by line, not a competitor. Source: https://github.com/quicknode/grpc-hl-liquidations-alerts
+4. **Alpha Arena's metric set as the scorecard floor**: account value, return, P&L including fees, win rate, Sharpe, biggest win and loss, and each model's published reasoning, with losses shown (some models down 60%+). We add calibration curves, abstain rate, and disagreement rate vs outcome. Source: https://nof1.ai/
+5. **Alert design patterns users actually asked for**: per alert thresholds with cooldowns, one shot alerts that fire then disarm, tier context (Whale/Dolphin/Fish), time window rate of change triggers, batch summaries. "Generic noise" is the top UX complaint. Sources: https://x.com/ericonomic/status/2027302996095406115 (via snippet), https://www.quicknode.com/guides/hyperliquid/real-time-hyperliquid-whale-alert-bot, https://hypertracker.io/
+
+## The gaps nobody covers
+
+- **Cross vendor blind reads reconciled into one call.** No repo at any star count does it. Observed patterns are single provider per run with persona debate (TradingAgents, ai-hedge-fund, ContestTrade), vendors raced as separate accounts (Gajesh2007, Alpha Arena), one model validating another (stale Allora bot), or unverifiable closed backends (trading-skills). Nobody surfaces vendor disagreement as information. The lane is open.
+- **An honest, auditable public scorecard.** No open source project publishes an all signals logged, outcomes replayed, losses included ledger. Review sites document providers deleting losing signals and win rates inflated by counting stops as wins; the standing advice to readers is literally "track it yourself for 4 to 6 weeks" (https://nftevening.com/best-crypto-signals/). This is the market's #1 complaint, still unanswered.
+- **Calibrated confidence with an abstain path.** Absent everywhere; where "confidence" appears it is a hardcoded constant per signal type (Nunchi Pulse). Our 0.4 base / 0.95 cap with published calibration curves has no incumbent.
+- **Hyperliquid flow data as an LLM input.** Even Hyperliquid native agents feed the model generic TA, not positions, liquidations, and funding. A quiet third edge.
+- **Visibility itself.** Every Hyperliquid specific alert or signal repo sits under 50 stars; the bigger names are copy traders, grid bots, or star farmed shells.
+
+## Design decisions this research changed
+
+1. **The scorecard must survive Hacker News.** The 398 point HN thread on LLM trading (https://news.ycombinator.com/item?id=46154491) and the sharpest Alpha Arena critique (https://borisagain.substack.com/p/why-alpha-arena-is-literally-the) demolished exactly what we must not ship: no risk adjusted returns, no control group, tiny samples, prices with no information feeds. Decision: publish risk adjusted stats, a benchmark control (BTC buy and hold plus random entry), sample sizes, and per signal reasoning from signal #1.
+2. **Liquidation stream redesign.** There is NO global public liquidation feed on Hyperliquid (confirmed against official docs). Decision: subscribe userEvents/userFills for a curated whale list (hard cap of 10 unique users per WS connection), poll clearinghouseState (weight 2, third party positions readable with no auth, exact liquidationPx served per position), and persist candles from day one because only ~5000 bars are retained upstream.
+3. **Abstain heavy cadence is a feature, not a failure mode.** An independent six service test found low frequency correlated with quality and the most marketed services performed worst (https://medium.com/@rul.a/i-tried-6-ai-signal-services-win-rate-vs-hype-2b5067c8c5b3); Gemini burned 13% of capital in fees by overtrading in Alpha Arena. Decision: cooldowns and abstain are first class outputs with their own logged reasoning, borrowing Nunchi's hold tool pattern.
+
+## Sources
+
+Live verified: https://api.github.com/repos/Nunchi-trade/agent-cli · https://raw.githubusercontent.com/Nunchi-trade/agent-cli/main/strategies/claude_agent.py · https://api.github.com/repos/HammerGPT/Hyper-Alpha-Arena · https://raw.githubusercontent.com/HammerGPT/Hyper-Alpha-Arena/main/backend/services/factor_effectiveness_service.py · https://api.github.com/repos/alsk1992/CloddsBot · https://github.com/enarjord/passivbot · https://github.com/moss-site/moss-trade-bot-skills · https://raw.githubusercontent.com/TauricResearch/TradingAgents/main/README.md · https://raw.githubusercontent.com/virattt/ai-hedge-fund/main/README.md · https://github.com/Gajesh2007/ai-trading-agent · https://github.com/quicknode/grpc-hl-liquidations-alerts · https://github.com/Co-Messi/HyperData-Terminal · https://nof1.ai/ · https://news.ycombinator.com/item?id=46154491 · https://borisagain.substack.com/p/why-alpha-arena-is-literally-the · https://nftevening.com/best-crypto-signals/ · https://www.coinglass.com/hyperliquid · https://hypertracker.io/ · https://kiyotaka.ai/blog/liquidation-heatmaps-for-hyperliquid · https://coinmarketman.com/blog/hyperliquid-data-providers-compared/ · https://www.quicknode.com/guides/hyperliquid/real-time-hyperliquid-whale-alert-bot · https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint · https://medium.com/@rul.a/i-tried-6-ai-signal-services-win-rate-vs-hype-2b5067c8c5b3
+
+Unverified leads: SuperiorTrade (not found); Hyperdash direct fetch (403, secondary sources only); trading-skills backend claims; Nunchi "483 tests"; Hyper Alpha Arena "86 factors" exact count; CloddsBot "118+ strategies"; ericonomic bot beyond the quoted post.
